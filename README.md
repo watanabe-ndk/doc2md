@@ -18,15 +18,149 @@ Excel(.xlsx)、Word(.docx)、PDF(.pdf)をローカルで Markdown に変換す�
 
 - Python 3.10 以上
 
-## インストール
+## インストール(初回セットアップ)
+
+Windows の PowerShell を前提にした手順です。順序を変えないでください。特に、仮想環境の作成と有効化は `pip install` より前に行います。
+
+| 手順 | 内容 | 実行する頻度 |
+|---|---|---|
+| 0 | Python と Git を確認 | 初回 |
+| 1 | リポジトリをクローン | 初回 |
+| 2 | プロジェクトフォルダへ移動 | 毎回 |
+| 3 | 仮想環境を作成 | 初回 |
+| 4 | 仮想環境を有効化 | PowerShell を開くたび |
+| 5 | pip を更新 | 初回 |
+| 6 | doc2md をインストール | 初回 |
+| 7 | 動作確認 | 初回 |
+
+### 0. Python と Git を確認
+
+```powershell
+python --version
+git --version
+```
+
+- Python は 3.10 以上が必要です。
+- `python` が見つからない場合は `py -3 --version` を試します。この場合、以降の `python` は `py -3` に読み替えます。
+- どちらも見つからない場合は、インストールしてください。Python のインストーラーでは「Add python.exe to PATH」にチェックを入れます。
+
+### 1. リポジトリをクローン
+
+```powershell
+cd C:\work
+git clone <リポジトリURL> pdftool
+```
+
+- `C:\work` は任意のフォルダです。パスに日本語や空白が含まれない場所を勧めます。
+- `<リポジトリURL>` は、配布元から案内された URL に置き換えます。
+- クローン済みの場合、この手順は不要です。手順 2 へ進みます。
+- `-e` 付きでインストールするため、インストール後にこのフォルダを移動、削除すると `doc2md` が動かなくなります。置き場所を決めてから進めてください。
+
+### 2. プロジェクトフォルダへ移動
+
+```powershell
+cd C:\work\pdftool
+Test-Path .\pyproject.toml
+```
+
+- `pyproject.toml` はクローンしたフォルダ直下(例: `C:\work\pdftool\pyproject.toml`)にあります。
+- `True` と表示されれば正しい場所です。`False` の場合はフォルダが違うので、先へ進まないでください。
+- 以降のコマンドはすべて、このフォルダで実行します。
+
+### 3. 仮想環境を作成
 
 ```powershell
 python -m venv .venv
+```
+
+- `pdftool\.venv` が作成されます。数秒かかります。
+- 作成は初回の1回だけです。
+- `.venv` が壊れている場合は、削除して作り直します。
+
+  ```powershell
+  Remove-Item -Recurse -Force .venv
+  python -m venv .venv
+  ```
+
+### 4. 仮想環境を有効化
+
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+- 成功すると、プロンプトの先頭に `(.venv)` が付きます。
+- PowerShell を新しく開くたびに必要です。
+- 「このシステムではスクリプトの実行が無効になっているため…」というエラーが出た場合は、次を実行してから再度有効化します。この設定は、開いているウィンドウ内でだけ有効です。
+
+  ```powershell
+  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+  .\.venv\Scripts\Activate.ps1
+  ```
+
+- 有効化できたか確認します。
+
+  ```powershell
+  (Get-Command python).Source
+  ```
+
+  `C:\work\pdftool\.venv\Scripts\python.exe` のように、`.venv` 配下のパスが表示されれば成功です。別のパスが表示された場合は、有効化に失敗しています。
+
+### 5. pip を更新
+
+```powershell
+python -m pip install --upgrade pip
+```
+
+### 6. doc2md をインストール
+
+```powershell
 pip install -e .
 ```
 
-オプション:
+- プロンプトの先頭に `(.venv)` が付いていることを確認してから実行します。付いていないと、グローバルの Python にインストールされます。
+- 末尾の `.` は「今いるフォルダ(`pyproject.toml` がある場所)」を指します。
+- 依存パッケージ(python-docx、openpyxl、pdfplumber など)も自動でインストールされます。数分かかることがあります。
+- 先にグローバルへインストールしてしまった場合は、仮想環境を有効化してから、この手順をやり直します。グローバル側を消したいときは、仮想環境を有効化していない PowerShell で `pip uninstall doc2md` を実行します。
+
+### 7. 動作確認
+
+```powershell
+pip show doc2md
+doc2md --help
+```
+
+- `pip show doc2md` の `Editable project location` が `...\pdftool\src` なら、仮想環境に正しく入っています。
+- `doc2md --help` でヘルプが表示されれば完了です。
+- `doc2md` が見つからない場合は、次のいずれかを使います。
+
+  ```powershell
+  python -m doc2md.cli.main --help
+  .\.venv\Scripts\doc2md.exe --help
+  ```
+
+### 2回目以降
+
+PowerShell を新しく開いたときは、移動と有効化だけで使えます。
+
+```powershell
+cd C:\work\pdftool
+.\.venv\Scripts\Activate.ps1
+doc2md convert report.docx --output-dir out
+```
+
+### インストールで困ったとき
+
+| 症状 | 原因 | 対処 |
+|---|---|---|
+| `pip install -e .` で `does not appear to be a Python project` | `pyproject.toml` のないフォルダで実行した | 手順 2 に戻り、`Test-Path .\pyproject.toml` が `True` になるフォルダで実行する |
+| `doc2md` が見つからない | 有効化していない、または別の Python にインストールした | 手順 4 を実行し、手順 6 をやり直す。代わりに `python -m doc2md.cli.main` も使える |
+| `Activate.ps1` が実行できない | PowerShell の実行ポリシー | 手順 4 の `Set-ExecutionPolicy` を実行する |
+| `pip install -e ".[ocr]"` が解釈エラーになる | PowerShell で引用符を付けていない | `".[ocr]"` のように引用符で囲む |
+| フォルダを移動したら動かなくなった | `-e` は元のフォルダを参照する | 新しい場所で手順 3〜6 をやり直す |
+
+## オプションのインストール
+
+仮想環境を有効化した状態で、`pyproject.toml` があるフォルダから実行します。PowerShell では `[...]` を必ず引用符で囲みます。
 
 | 目的 | コマンド |
 |---|---|
