@@ -160,8 +160,17 @@ def _paragraph_text(p: Paragraph) -> str:
     return "".join(r.text for r in p.runs)
 
 
-def extract_figures(model: DocumentModel, image_format: str = "png") -> FigureExtractionResult:
-    """Encode every figure of ``model`` as an image. See module docstring."""
+def extract_figures(
+    model: DocumentModel,
+    image_format: str = "png",
+    assets_subdir: str | None = None,
+) -> FigureExtractionResult:
+    """Encode every figure of ``model`` as an image. See module docstring.
+
+    ``assets_subdir`` puts the references under ``assets/<assets_subdir>/<name>``
+    instead of ``assets/<name>``. The keys of ``result.files`` stay bare file names.
+    """
+    assets_prefix = f"{ASSETS_DIR_NAME}/{assets_subdir}" if assets_subdir else ASSETS_DIR_NAME
     if image_format not in _EXT:
         raise ValueError(f"unsupported image format: {image_format!r}")
     ext = _EXT[image_format]
@@ -216,7 +225,7 @@ def extract_figures(model: DocumentModel, image_format: str = "png") -> FigureEx
             result.files[name] = data
         width, height = size_by_name[name]
 
-        rep.relative_path = f"{ASSETS_DIR_NAME}/{name}"
+        rep.relative_path = f"{assets_prefix}/{name}"
         if len(members) > 1:
             rep.caption = next((m.caption for m in members if m.caption), None)
             rep.context_before = members[0].context_before
@@ -256,7 +265,11 @@ def extract_figures(model: DocumentModel, image_format: str = "png") -> FigureEx
 
 
 def write_assets(files: dict[str, bytes], assets_dir: Path) -> None:
-    """Write extracted image files into the Assets_Directory."""
+    """Write extracted image files (keyed by bare file name) into ``assets_dir``.
+
+    When ``extract_figures`` was called with ``assets_subdir``, pass the matching
+    directory (``<Assets_Directory>/<assets_subdir>``) as ``assets_dir``.
+    """
     assets_dir.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         (assets_dir / name).write_bytes(data)

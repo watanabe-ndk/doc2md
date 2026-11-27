@@ -299,7 +299,7 @@ class _Job:
             from doc2md.ocr.pdf_integration import PdfOcrIntegration
             from doc2md.parsers.pdf_parser import PdfParser
 
-            ocr = PdfOcrIntegration(cfg)
+            ocr = PdfOcrIntegration(cfg, assets_subdir=self.path.stem)
             parser = PdfParser(
                 exclude_headers_footers=cfg.exclude_headers_footers,
                 scanned_page_hook=ocr.hook,
@@ -322,7 +322,9 @@ class _Job:
 
     def figures(self, files: dict[str, bytes]) -> None:
         assert self.model is not None
-        fig = process_figures(self.model, self.config.image_format)
+        fig = process_figures(
+            self.model, self.config.image_format, assets_subdir=self.path.stem
+        )
         apply_figure_result(self.result, fig)
         files.update(fig.files)
 
@@ -682,7 +684,9 @@ class ConversionOrchestrator:
 
         Removes the Markdown file and chunk files of ``path`` modified at or after
         ``since_wall`` and leftover temporary directories of the atomic writer.
-        The shared ``assets`` directory is left alone.
+        The document's own ``assets/<stem>/`` directory is removed when it was
+        modified at or after ``since_wall``. Other documents' ``assets/<stem>/``
+        directories are left alone.
         """
         try:
             md_path = output_markdown_path(path, input_root, config.output_dir)
@@ -700,5 +704,15 @@ class ConversionOrchestrator:
                         p.unlink()
                 except OSError:
                     pass
+            own_assets = target / "assets" / path.stem
+            try:
+                if own_assets.is_dir() and own_assets.stat().st_mtime >= since_wall - 1.0:
+                    shutil.rmtree(own_assets, ignore_errors=True)
+                    try:
+                        own_assets.parent.rmdir()
+                    except OSError:
+                        pass
+            except OSError:
+                pass
         except OSError:
             pass

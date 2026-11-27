@@ -52,8 +52,10 @@ class PdfOcrIntegration:
         engine: OcrEngine | None = None,
         engine_factory: Callable[[Config], OcrEngine] = build_ocr_engine,
         threshold: float | None = None,
+        assets_subdir: str | None = None,
     ) -> None:
         self.config = config
+        self._assets_subdir = assets_subdir
         self.threshold = (
             threshold
             if threshold is not None
@@ -160,7 +162,8 @@ class PdfOcrIntegration:
         buf = io.BytesIO()
         image.save(buf, format="PNG")
         self.assets[name] = buf.getvalue()
-        return f"{ASSETS_DIR_NAME}/{name}"
+        prefix = f"{ASSETS_DIR_NAME}/{self._assets_subdir}" if self._assets_subdir else ASSETS_DIR_NAME
+        return f"{prefix}/{name}"
 
     def _fallback(self, number: int, label: str, image_path: str, reason: str) -> list[Block]:
         """OCR unavailable or failed: reference the saved page image and continue (Req 7.8-7.10)."""

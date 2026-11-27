@@ -32,8 +32,15 @@ def _fallback_alt(fig: ImageRef) -> str:
     return f"図 {fig.figure_id}"
 
 
-def process_figures(model: DocumentModel, image_format: str = "png") -> FigurePipelineResult:
+def process_figures(
+    model: DocumentModel,
+    image_format: str = "png",
+    assets_subdir: str | None = None,
+) -> FigurePipelineResult:
     """Run context extraction (10.2) and image extraction (10.1) for ``model``.
+
+    ``assets_subdir`` is passed to ``extract_figures``: relative paths become
+    ``assets/<assets_subdir>/<name>`` (default ``assets/<name>``).
 
     Context is computed first, while the figure blocks still sit next to their
     neighbouring paragraphs; extraction may afterwards merge grouped figures or
@@ -41,7 +48,7 @@ def process_figures(model: DocumentModel, image_format: str = "png") -> FigurePi
     """
     for section in model.sections:
         apply_figure_context(section)
-    result = extract_figures(model, image_format)
+    result = extract_figures(model, image_format, assets_subdir)
     for fig in model.figures:
         fig.alt_text = _fallback_alt(fig)
     return result

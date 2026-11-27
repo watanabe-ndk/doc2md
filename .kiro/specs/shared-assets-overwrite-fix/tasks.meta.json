@@ -1,0 +1,182 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. バグ条件の探索テストを書く": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771072348
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771077995
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771174367
+      }
+    ],
+    "2. 保存プロパティテストを書く (修正の実装前)": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771072482
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771078487
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771174828
+      }
+    ],
+    "3.1 画像パス生成側に `assets_subdir` を追加する": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771072605
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771177252
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771234043
+      }
+    ],
+    "3.2 orchestrator が stem を渡すようにする": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771072719
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771237392
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771276068
+      }
+    ],
+    "3.3 `write_document_output` を文書ごとのサブディレクトリ単位にする": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771072832
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771177986
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771234211
+      }
+    ],
+    "3.4 `assets/<name>` を前提とする既存テストを更新する": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771072954
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771278875
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771435220
+      }
+    ],
+    "3.5 README を更新する": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771073046
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771279335
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771435717
+      }
+    ],
+    "3.6 バグ条件の探索テストが通ることを確認する": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771073163
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771438365
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771503338
+      }
+    ],
+    "3.7 保存テストが引き続き通ることを確認する": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771073281
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771438995
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771503933
+      }
+    ],
+    "4. チェックポイント - すべてのテストが通ることを確認する": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771073398
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771506605
+      },
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771554241
+      }
+    ],
+    "3. 共有 assets の上書きバグを修正する": [
+      {
+        "executionId": "f7ad0f97-308d-4cb7-9085-2c266899ea38",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795771504052
+      }
+    ]
+  }
+}

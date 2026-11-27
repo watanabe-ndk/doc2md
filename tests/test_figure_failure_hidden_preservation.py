@@ -1,4 +1,4 @@
-"""Preservation tests for addendum 2 (task 6.14) of
+﻿"""Preservation tests for addendum 2 (task 6.14) of
 shape-text-and-connector-extraction.
 
 **Validates: Requirements 3.13, 3.14, 3.15, 3.16, 3.17, 3.18, 3.19**
@@ -68,15 +68,15 @@ def test_successful_figure_output_unchanged(tmp_path):
     result, md = _run(_ok_docx(tmp_path / "a.docx"), tmp_path / "out", strict=True)
     assert result.status == "success", result.errors
     lines = md.splitlines()
-    assert "![図1 題](assets/document-001.png)" in lines
+    assert "![図1 題](assets/a/document-001.png)" in lines
     assert '<!-- figure-id: "docx-001" -->' in lines
     assert any(ln.startswith("<!-- figure-position:") for ln in lines)
     assert any(ln.startswith("<!-- figure-context-before:") for ln in lines)
     # the caption appears exactly once, directly below the image reference
     assert lines.count(_OK_CAPTION) == 1
-    between = lines[lines.index("![図1 題](assets/document-001.png)") + 1 : lines.index(_OK_CAPTION)]
+    between = lines[lines.index("![図1 題](assets/a/document-001.png)") + 1 : lines.index(_OK_CAPTION)]
     assert all(not ln.strip() for ln in between), between
-    assert (tmp_path / "out" / "assets" / "document-001.png").is_file()
+    assert (tmp_path / "out" / "assets" / "a" / "document-001.png").is_file()
     assert not any("Figure抽出失敗" in ln for ln in lines)
     assert _fail_warnings(result) == []
 
