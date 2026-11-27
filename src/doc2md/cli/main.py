@@ -161,6 +161,8 @@ def build_convert_parser() -> argparse.ArgumentParser:
     _flag(run, "--strict", help="Fidelity検証で差異が1件以上あれば、そのファイルを失敗として扱います(既定: 無効)")
     run.add_argument("--fidelity-confidence-threshold", metavar="値", type=_float, default=None,
                      help="OCR信頼度の閾値。0以上1以下(既定: 0.80)")
+    run.add_argument("--ocr-exclude-threshold", metavar="値", type=_float, default=None,
+                     help="この値未満の信頼度のOCR行を本文から除外します。0以上1以下(既定: 0.50、0で除外なし)")
     _add_config_option(run)
     _flag(run, "--verbose", help="処理状況、警告、エラーの詳細を標準エラー出力に表示します(既定: 無効)")
     return p

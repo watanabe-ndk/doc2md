@@ -220,8 +220,12 @@ def _render_placeholder(block: Placeholder) -> list[str]:
     return [f"> [{label}: {detail}]"]
 
 
+_OCR_EXCLUDED_NOTE = "(図内の文字は判読できないため省略しました。ページ画像を参照してください)"
+
+
 def _render_ocr(block: OcrTextBlock) -> list[str]:
     lines = [
+        f"![page {block.page_number}]({_url(block.source_page_image_relative_path)})",
         _comment(
             "ocr-text",
             {
@@ -233,14 +237,35 @@ def _render_ocr(block: OcrTextBlock) -> list[str]:
         )
     ]
     for conf in block.char_confidences:
-        if conf.below_threshold:
+        if conf.below_threshold and not conf.excluded:
             lines.append(
                 _comment(
                     "ocr-low-confidence",
                     {"text": conf.text_excerpt, "confidence": conf.confidence},
                 )
             )
-    lines.append(block.text)
+    if not block.excluded_runs:
+        lines.append(block.text)
+    else:
+        kept = [c.text_excerpt for c in block.char_confidences if not c.excluded]
+        runs = {r.before_line_index: r for r in block.excluded_runs}
+        for idx in range(len(kept) + 1):
+            run = runs.get(idx)
+            if run is not None:
+                lines.append(
+                    _comment(
+                        "ocr-excluded",
+                        {
+                            "page": block.page_number,
+                            "lines": run.line_count,
+                            "reason": "low_confidence",
+                            "threshold": block.exclude_threshold,
+                        },
+                    )
+                )
+                lines.append(_OCR_EXCLUDED_NOTE)
+            if idx < len(kept):
+                lines.append(kept[idx])
     lines.append(_comment("ocr-text-end", block.page_number))
     return lines
 

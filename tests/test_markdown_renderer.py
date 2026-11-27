@@ -106,3 +106,11 @@ def test_shape_relation_forms():
     assert "> [図形の関係: AA → BB]" in out
     assert "> [図形の関係: 不明 → B B]" in out
     assert "> [図形の関係: AA ↔ 不明]" in out
+
+
+def test_ocr_block_emits_visible_image_link_before_comment():
+    ocr = OcrTextBlock(3, "jpn", "認識", [], "assets/my doc (1)/p003-scan.png")
+    out = render(_model([ocr], "page 3", "pdf"), NO_FM)
+    link = "![page 3](assets/my%20doc%20%281%29/p003-scan.png)"
+    assert out.count(link) == 1
+    assert f"{link}\n<!-- ocr-text: " in out

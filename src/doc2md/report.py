@@ -75,6 +75,7 @@ def _ocr(o: OcrReportRecord) -> dict[str, Any]:
                 "text_excerpt": c.text_excerpt,
                 "confidence": c.confidence,
                 "below_threshold": c.below_threshold,
+                "excluded": c.excluded,
             }
             for c in o.confidences
         ],

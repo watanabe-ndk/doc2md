@@ -116,6 +116,13 @@ class CharConfidence:
     text_excerpt: str
     confidence: float  # 0.0 - 1.0
     below_threshold: bool
+    excluded: bool = False
+
+
+@dataclass
+class OcrExcludedRun:
+    before_line_index: int  # index among the lines kept in the body
+    line_count: int
 
 
 @dataclass
@@ -125,6 +132,8 @@ class OcrTextBlock:
     text: str
     char_confidences: list[CharConfidence]
     source_page_image_relative_path: str
+    excluded_runs: list[OcrExcludedRun] = field(default_factory=list)
+    exclude_threshold: float | None = None
 
 
 @dataclass

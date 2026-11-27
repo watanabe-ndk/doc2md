@@ -39,13 +39,19 @@ class Config:
     exclude_headers_footers: bool = False
     strict: bool = False
     fidelity_confidence_threshold: float = 0.80
+    ocr_exclude_threshold: float = 0.50
 
 
 _FIELD_NAMES = tuple(f.name for f in dataclasses.fields(Config))
 
 # Nested configuration-file sections -> flat Config field names.
 _NESTED_SECTIONS: dict[str, dict[str, str]] = {
-    "ocr": {"enabled": "ocr_enabled", "engine": "ocr_engine", "lang": "ocr_lang"},
+    "ocr": {
+        "enabled": "ocr_enabled",
+        "engine": "ocr_engine",
+        "lang": "ocr_lang",
+        "exclude_threshold": "ocr_exclude_threshold",
+    },
     "vision": {
         "enabled": "vision_enabled",
         "endpoint": "vision_endpoint",
@@ -134,7 +140,7 @@ def _validate_value(key: str, value: Any, source: str | None = None, line: int |
         if not _is_int(value) or value < 1:
             raise _fail(key, f"1以上の整数を指定してください(指定値: {value!r})", source, line)
         return value
-    if key == "fidelity_confidence_threshold":
+    if key in ("fidelity_confidence_threshold", "ocr_exclude_threshold"):
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise _fail(key, f"0以上1以下の数値を指定してください(指定値: {value!r})", source, line)
         number = float(value)
@@ -244,6 +250,7 @@ class ConfigLoader:
                 "enabled": config.ocr_enabled,
                 "engine": config.ocr_engine,
                 "lang": config.ocr_lang,
+                "exclude_threshold": config.ocr_exclude_threshold,
             },
             "vision": {
                 "enabled": config.vision_enabled,

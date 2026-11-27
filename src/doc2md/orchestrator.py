@@ -299,7 +299,11 @@ class _Job:
             from doc2md.ocr.pdf_integration import PdfOcrIntegration
             from doc2md.parsers.pdf_parser import PdfParser
 
-            ocr = PdfOcrIntegration(cfg, assets_subdir=self.path.stem)
+            ocr = PdfOcrIntegration(
+                cfg,
+                exclude_threshold=cfg.ocr_exclude_threshold,
+                assets_subdir=self.path.stem,
+            )
             parser = PdfParser(
                 exclude_headers_footers=cfg.exclude_headers_footers,
                 scanned_page_hook=ocr.hook,

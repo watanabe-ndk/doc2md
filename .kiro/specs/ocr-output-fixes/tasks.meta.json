@@ -1,0 +1,174 @@
+{
+  "pbtResults": {
+    "2. 保存のプロパティテストを書く(修正の実装前)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795780582903
+    },
+    "3.5 バグ条件の探索テストが成功することを確認する": {
+      "status": "passed",
+      "lastRunTimestamp": 1795780954910
+    }
+  },
+  "executionHistory": {
+    "1. バグ条件の探索テストを書く": [
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780448572
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780454968
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780596093
+      }
+    ],
+    "2. 保存のプロパティテストを書く(修正の実装前)": [
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780448700
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780455531
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780596586
+      }
+    ],
+    "3.1 修正を実装する": [
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780448803
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780602743
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780706151
+      }
+    ],
+    "3.2 低信頼度行の除外の設定項目を実装する(不具合3: 設定と CLI)": [
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780448885
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780602990
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780706667
+      }
+    ],
+    "3.3 低信頼度行の除外を実装する(不具合3: モデル、`hook`、レンダラー、レポート)": [
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780448988
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780711973
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780814906
+      }
+    ],
+    "3.4 README と仕様書を更新する(不具合3 と AI ツール向けの案内。ドキュメントのみ、コードは変更しない)": [
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780449209
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780819766
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780927190
+      }
+    ],
+    "3.5 バグ条件の探索テストが成功することを確認する": [
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780449336
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780932482
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780994737
+      }
+    ],
+    "3.6 保存のテストが引き続き成功することを確認する": [
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780449418
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780933121
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780995434
+      }
+    ],
+    "4. チェックポイント - すべてのテストが成功することを確認する": [
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780449516
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795781000376
+      },
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795781296475
+      }
+    ],
+    "3. OCR 出力の不具合(ページ画像の可視リンク、日本語の空白、低信頼度行の除外)の修正": [
+      {
+        "executionId": "da721879-a64e-43b5-a81d-43921afb33f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795780995537
+      }
+    ]
+  }
+}

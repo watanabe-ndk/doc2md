@@ -27,14 +27,17 @@ from doc2md.model import (
     DocumentModel,
     FigurePosition,
     ImageRef,
+    OcrExcludedRun,
     OcrReportRecord,
     OcrTextBlock,
     Warning,
 )
-from doc2md.ocr.engine import OcrEngine, build_ocr_engine
+from doc2md.ocr.engine import OcrEngine, OcrLine, build_ocr_engine
+from doc2md.ocr.text_normalize import normalize_ocr_line
 from doc2md.parsers.pdf_parser import ScannedPageContext
 
 DEFAULT_CONFIDENCE_THRESHOLD = 0.80
+DEFAULT_OCR_EXCLUDE_THRESHOLD = 0.50
 
 # Errors that make the engine unusable for the whole run (not just one page).
 _ENGINE_ERRORS = (
@@ -53,8 +56,14 @@ class PdfOcrIntegration:
         engine_factory: Callable[[Config], OcrEngine] = build_ocr_engine,
         threshold: float | None = None,
         assets_subdir: str | None = None,
+        exclude_threshold: float | None = None,
     ) -> None:
         self.config = config
+        self.exclude_threshold = (
+            exclude_threshold
+            if exclude_threshold is not None
+            else getattr(config, "ocr_exclude_threshold", DEFAULT_OCR_EXCLUDE_THRESHOLD)
+        )
         self._assets_subdir = assets_subdir
         self.threshold = (
             threshold
@@ -114,15 +123,41 @@ class PdfOcrIntegration:
         except Exception as exc:  # page-level failure: continue with the next page
             return self._fallback(number, label, image_path, f"OCRに失敗しました: {exc}")
 
+        # Normalize whitespace once for every engine; confidences are unchanged.
+        result.lines = [OcrLine(normalize_ocr_line(line.text), line.confidence) for line in result.lines]
+
         confidences = [
             CharConfidence(
                 text_excerpt=line.text,
                 confidence=line.confidence,
                 below_threshold=line.confidence < self.threshold,
+                excluded=line.confidence < self.exclude_threshold,
             )
             for line in result.lines
         ]
-        low = [c for c in confidences if c.below_threshold]
+        kept_texts: list[str] = []
+        excluded_runs: list[OcrExcludedRun] = []
+        in_run = False
+        for c in confidences:
+            if c.excluded:
+                if in_run:
+                    excluded_runs[-1].line_count += 1
+                else:
+                    excluded_runs.append(OcrExcludedRun(len(kept_texts), 1))
+                    in_run = True
+            else:
+                kept_texts.append(c.text_excerpt)
+                in_run = False
+        excluded_count = sum(1 for c in confidences if c.excluded)
+        if excluded_count:
+            self.warnings.append(
+                Warning(
+                    f"ページ {number} のOCR結果に信頼度が閾値 {self.exclude_threshold:.2f} 未満の行が"
+                    f" {excluded_count} 件あり、本文から除外しました",
+                    label,
+                )
+            )
+        low = [c for c in confidences if c.below_threshold and not c.excluded]
         if low:
             self.warnings.append(
                 Warning(
@@ -150,9 +185,11 @@ class PdfOcrIntegration:
             OcrTextBlock(
                 page_number=number,
                 language=result.language,
-                text=result.text,
+                text="\n".join(kept_texts),
                 char_confidences=confidences,
                 source_page_image_relative_path=image_path,
+                excluded_runs=excluded_runs,
+                exclude_threshold=self.exclude_threshold,
             )
         ]
 
