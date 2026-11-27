@@ -133,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
 | `doctor` | 変換に必要な環境を診断し、不足項目と導入コマンドを表示 | 視覚モデルのエンドポイントへの到達確認のみ(ループバック) | 要件1.19〜1.22 |
 | `setup-ocr` | 既定OCR_Engine(RapidOCR)のモデルを取得・保存 | 外部ネットワーク(モデル配布元)への接続が発生する唯一のコマンド | 要件1.15〜1.18 |
 
-- `convert`サブコマンドの引数は従来通り: 入力パス(位置引数)、`--output-dir`、`--recursive`、`--include-hidden-sheets`、`--grid-sheet-mode {auto,force,off}`、`--image-format {png,jpeg}`、`--ocr/--no-ocr`、`--ocr-engine {rapidocr,tesseract}`、`--ocr-lang`、`--vision`、`--vision-endpoint`、`--vision-model`、`--vision-timeout`、`--chunk-size`、`--chunk-unit {chars,tokens}`、`--overwrite`、`--jobs`、`--timeout`、`--config`、`--verbose`、`--version`、`--strict`、`--fidelity-confidence-threshold`(既定0.80)、`--exclude-headers-footers`(ヘッダー・フッター除外オプション、既定で無効、要件6.10)。`--ocr-engine`、`--strict`、`--fidelity-confidence-threshold`、`--exclude-headers-footers`が新規追加分であり、既定値はそれぞれ`rapidocr`(要件1.13、1.14)、無効(要件16.10)、`0.80`(要件16.17)、無効(要件6.10)。
+- `convert`サブコマンドの引数は従来通り: 入力パス(位置引数)、`--output-dir`、`--recursive`、`--include-hidden-sheets`、`--grid-sheet-mode {auto,force,off}`、`--image-format {png,jpeg}`、`--ocr/--no-ocr`、`--ocr-engine {rapidocr,tesseract}`、`--ocr-lang`、`--vision`、`--vision-endpoint`、`--vision-model`、`--vision-timeout`、`--chunk-size`、`--chunk-unit {chars,tokens}`、`--overwrite`、`--jobs`、`--timeout`、`--config`、`--verbose`、`--version`、`--strict`、`--fidelity-confidence-threshold`(既定0.80)、`--ocr-exclude-threshold`(信頼度がこの値未満のOCR行を本文から除外する。0以上1以下、既定0.50、0で除外なし。`ocr-output-fixes`)、`--exclude-headers-footers`(ヘッダー・フッター除外オプション、既定で無効、要件6.10)。`--ocr-engine`、`--strict`、`--fidelity-confidence-threshold`、`--exclude-headers-footers`が新規追加分であり、既定値はそれぞれ`rapidocr`(要件1.13、1.14)、無効(要件16.10)、`0.80`(要件16.17)、無効(要件6.10)。
 - `--help`/`--version`は`argparse`の標準動作でexit 0(要件1.2、13.7、13.8)。
 - 引数解析後、`ConfigLoader.load(cli_args)`を呼び`Config`を得る。不正な値は`ConfigError`として捕捉し、stderrへ出力して終了コード1(要件13.3、13.5、13.6)。
 - `convert`サブコマンドの実行経路では、OCRモデルの取得(ネットワークアクセス)を行う関数は一切呼び出さない。既定OCR_Engine(RapidOCR)がモデル未取得と判定した場合、`doc2md setup-ocr`の実行を案内する日本語警告をstderrへ出力するのみで、外部へ接続しない(要件1.15、1.18)。
@@ -199,6 +199,7 @@ class Config:
     exclude_headers_footers: bool = False
     strict: bool = False
     fidelity_confidence_threshold: float = 0.80
+    ocr_exclude_threshold: float = 0.50   # この値未満のOCR行を本文から除外(0以上1以下、0で除外なし。ocr-output-fixes)
 
 class ConfigLoader:
     def load(self, cli_args: argparse.Namespace) -> Config: ...
@@ -310,6 +311,10 @@ def build_ocr_engine(config: Config) -> OcrEngine:
 
 - 既定実装は`RapidOcrEngine`(`rapidocr-onnxruntime`、ONNX Runtimeベース、OSレベルのバイナリ導入不要)とする(要件1.13)。`config.ocr_engine="tesseract"`が明示的に指定された場合のみ`TesseractOcrEngine`(`pytesseract`、Tesseract本体が別途必要)を使用する(要件1.14)。`build_ocr_engine`は設定値とエンジン実装クラスを1対1に対応付ける。
 - 言語コード`jpn`/`eng`/`jpn+eng`をサポートする(要件7.5)。日本語の認識精度そのものはエンジン・言語資源に依存するため自動テストでは保証せず、実機でのサンプル文書による検証を統合テストで行う(要件7.4、「Testing Strategy」内のリスクと検証方針を参照)。
+- OCR出力の後処理(`ocr-output-fixes`):
+  - ページ画像の可視リンク: `markdown_renderer._render_ocr` が、`ocr-text` コメントの直前の1行に `![page N](相対パス)` を出力する(要件16.16)。パスは `_url` で空白と括弧をエスケープする。図IDのメタデータは付けず、`ocr-text` コメントの内容は変えない。
+  - 空白の正規化: 純関数 `normalize_ocr_line`(`ocr/text_normalize.py`)を `PdfOcrIntegration.hook` の `engine.recognize` の直後に1回だけ適用する(すべてのエンジンが対象。エンジンの出力と信頼度の値は変えない)。改行を除く空白の連続のうち、前後が(日本語, 日本語)、(日本語, ASCII英数字)、(ASCII英数字, 日本語)のものだけを取り除く。ASCII同士、ASCIIの記号との隣接、行頭・行末の空白は残す。冪等である。
+  - 低信頼度行の除外: 空白の正規化の後、`confidence < ocr_exclude_threshold`(既定0.50)の行を `hook` が除外する。連続する除外行は、`ocr-excluded` コメント(`page`、`lines`、`reason`、`threshold`)と省略の注記(「(図内の文字は判読できないため省略しました。ページ画像を参照してください)」)に置き換える。除外行は `ocr-low-confidence` コメントに出さず、Conversion_Report には `excluded` として残し、ページごとに警告を1件出す。
 - 指定言語が利用不可(選択中エンジンの対応言語一覧に無い)場合は`UnsupportedLanguageError`を上げ、CLI層でexit非ゼロ(要件7.6)。
 - `--no-ocr`指定時はOCRをスキップし、ページ番号を含む警告を記録(要件7.7)。
 - OCRライブラリ未インストール時は`ImportError`を捕捉し、不足パッケージ名と導入コマンド(`pip install "doc2md[ocr]"`等、選択中エンジンに応じて`doc2md[ocr]`または`doc2md[ocr-tesseract]`+OS導入手順)を含む日本語警告を表示し、該当ページを画像化してAssets_Directoryに保存して続行する(要件7.8)。
@@ -348,6 +353,7 @@ def extract_figures(model: DocumentModel, image_format: str) -> list[ExtractedFi
 - キャプション検出: 直後ブロックが「図」「Figure」「Fig.」で始まる場合はそれをキャプションとして採用し、無ければ省略(要件9.1、9.2)。
 - 採用した段落の除去: `apply_figure_context`は、`detect_caption`が採用した直後の`Paragraph`を`section.blocks`から削除し、キャプションが段落と`ImageRef.caption`の両方に現れて重複出力されることを防ぐ。採用しなかった場合は何も削除しない。パーサが`ImageRef.caption`を設定済みの場合は、直後の段落を再採用しない。図の切り出しに失敗した場合は、`ImageRef`を除去し、`Placeholder`も失敗行も出力せず、採用済みのキャプション段落も復元しない。そのキャプションは`exclusions`(`category="failed_figure_caption"`)に記録し、Fidelityの期待テキストから1か所だけ差し引く(要件8.11、16.12)。
 - PDFラスター画像の取得: PDFの埋め込みラスター画像は、`PdfParser`がページ上の領域を描画して`image_bytes`を設定する(要件8.5)。図の切り出し失敗は`result.failures`にのみ報告し、`model.warnings`へは重ねて追加しない(失敗1件につき警告1件)。
+- PDFの背景画像・下敷き画像の除外: 純関数`select_raster_figures(boxes, page_size, vector_boxes)`が、画像の幾何(位置・大きさ・描画順。本文の量は使わない)だけで、図から除外する画像と規則名(`background_on_page`、`background_coverage`、`underlay`)を返す。しきい値は`pdf_parser.py`のモジュール定数(`BACKGROUND_PAGE_COVERAGE=0.90`、`MIN_ON_PAGE_RATIO=0.50`、`CONTAINMENT_RATIO=0.90`、`MIN_INNER_AREA_RATIO=0.50`)で、設定・CLIには出さない。除外した画像ごとに警告を1件(位置は`page N`)追加し、描画しない。図IDは除外前の全候補で採番し詰め直さないため、除外した画像の番号は欠番になる。既知の制約: 残す画像はページ範囲の描画で切り出すため、重なる本文が写り込むことがある。
 - ベクター図形内テキスト(PDFのdrawing内テキスト、Wordの図形内テキストボックス)は読み順(上→下、左→右)で抽出(要件9.6)。
   - Excelの図形・Wordのテキストボックスのテキストは`ShapeText(name, paragraphs, range)`ブロックとして出力する。1行目に位置コメント`<!-- shape: {"range": "A12:B21", "name": "..."} -->`(`range`はxlsxのみ)、続けて段落ごとに1行を出力する。
   - Excelのコネクタ(`stCxn`/`endCxn`)とブロック矢印(回転・反転を反映した向きの両側に、交差方向の重なりが50%以上の図形がちょうど1つある場合だけ)の関係は`ShapeRelation(source, target, direction)`ブロックとして出力する。形式は1行の引用`> [図形の関係: A → B]`で、`leftRightArrow`は`↔`とする。曖昧な矢印と片側しか解決できないコネクタは関係行を出力せず、`conversion_report.json`の警告に記録する(`不明`は出力しない。同じ関係は1回だけ出力する)。
@@ -606,13 +612,21 @@ class OcrTextBlock:
     language: str
     text: str
     char_confidences: list[CharConfidence]     # 文字または行ごとのOCR_Confidence(要件16.15)
-    source_page_image_relative_path: str       # 元ページ画像への相対パス(要件16.16)
+    source_page_image_relative_path: str       # 元ページ画像への相対パス(要件16.16)。レンダラーが ![page N](相対パス) として出力する
+    excluded_runs: list[OcrExcludedRun] = field(default_factory=list)  # 除外した連続行の位置(ocr-output-fixes)。before_line_index は本文に残る行の先頭からの位置
+    exclude_threshold: float | None = None     # 除外に使った閾値(ocr-output-fixes)。text は除外されなかった行だけを連結する
+
+@dataclass
+class OcrExcludedRun:
+    before_line_index: int     # 本文に残る行の先頭からの位置
+    line_count: int            # 連続して除外した行数
 
 @dataclass
 class CharConfidence:
     text_excerpt: str          # 対象の文字または行
     confidence: float          # 0.0以上1.0以下
     below_threshold: bool      # confidence < Config.fidelity_confidence_threshold の場合True(要件16.17)
+    excluded: bool = False     # confidence < Config.ocr_exclude_threshold の場合True。本文とマーカーには出さず、レポートには残す(ocr-output-fixes)
 
 @dataclass
 class Placeholder:
@@ -681,6 +695,7 @@ timeout_sec: 600
 exclude_headers_footers: false
 strict: false
 fidelity_confidence_threshold: 0.80
+ocr_exclude_threshold: 0.50
 ```
 
 ## Correctness Properties

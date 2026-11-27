@@ -344,8 +344,9 @@
 13. THE Converter SHALL 全セルが空である行および列の除外(要件4.7)、およびバイト列が一致する画像の統合(要件8.10)を、原文の文字を失わない処理として維持する
 14. WHEN OCR_Textを出力する場合、THE Converter SHALL OCR_Textの文字の忠実性が保証されないことを、Conversion_ReportとFront_Matterに記録する
 15. WHEN OCR_Textを出力する場合、THE Converter SHALL 文字または行ごとのOCR_ConfidenceをConversion_Reportに記録する
-16. WHEN OCR_Textを出力する場合、THE Converter SHALL 元のページ画像をAssets_Directoryに保存し、OCR_Textの直前または直後にそのページ画像への相対パスによる参照を出力する
+16. WHEN OCR_Textを出力する場合、THE Converter SHALL 元のページ画像をAssets_Directoryに保存し、OCR_Textの直前または直後にそのページ画像への相対パスによる参照を出力する。この参照は、Markdownの画像リンク(`![page N](相対パス)`)として、プレビューで表示できる形で出力する(`ocr-output-fixes` による追記)
 17. IF OCR_Textの文字または行のOCR_Confidenceが閾値(0以上1以下の実数、既定値0.80)を下回る場合、THEN THE Converter SHALL その文字または行にマーカーを付与し、ページ番号と該当箇所を示す警告をConversion_Reportに記録する
+    - 注記(`ocr-output-fixes` による追加。17の既存の文言は変えない): OCR_Confidenceが `ocr_exclude_threshold`(0以上1以下の実数、既定値0.50、0は除外なし)を下回る行は、本文から除外する。連続する除外行は、`ocr-excluded` コメントと省略の注記に置き換える。除外した行とOCR_ConfidenceはConversion_Reportに記録する。0.50以上0.80未満の行は、17のマーカーの扱いのままとする
 18. WHEN OCR_Textを出力する場合、THE Converter SHALL OCR_Textを、テキストレイヤ由来のテキストと区別できるメタデータブロック内に出力し、OCR由来である旨とOCR言語を示す
 19. WHEN 同一のSource_Documentと同一のConfigが与えられた場合、THE Converter SHALL 変換日時を除き、バイト単位で同一のMarkdownとFidelity_Checkの結果を生成する
 20. FOR ALL 変換により生成されたMarkdown(OCR_Textを除く)、THE Converter SHALL Reversible_Escapeの復元およびConverter_Notationの除去により、元文書から抽出したテキストと一致するテキストを復元できる(ラウンドトリップ)
