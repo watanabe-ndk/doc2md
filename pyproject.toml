@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doc2md"
+dynamic = ["version"]
+description = "Convert Word/Excel/PDF documents to Markdown locally"
+requires-python = ">=3.10"
+dependencies = [
+    "python-docx",
+    "openpyxl",
+    "pdfplumber",
+    "pypdf",
+    "Pillow",
+    "PyYAML",
+    "tomli; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+ocr = ["rapidocr-onnxruntime"]
+ocr-tesseract = ["pytesseract"]
+vision = ["httpx"]
+dev = ["pytest", "hypothesis"]
+
+[project.scripts]
+doc2md = "doc2md.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "doc2md.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

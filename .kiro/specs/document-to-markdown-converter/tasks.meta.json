@@ -1,0 +1,623 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 パッケージ骨格、例外、中間表現を作成する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671708488
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671717586
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671941044
+      }
+    ],
+    "1.2 Config と ConfigLoader を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671708654
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671947578
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672226810
+      }
+    ],
+    "1.5 ネットワークガードを実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671708956
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671948370
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672227124
+      }
+    ],
+    "2.1 Converter_Notation とエスケープ規則を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671709086
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671949170
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672227674
+      }
+    ],
+    "2.3 FrontMatterBuilder を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671709238
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671949523
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672228225
+      }
+    ],
+    "3.1 MarkdownRenderer を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671709358
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672232197
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674225966
+      }
+    ],
+    "4. チェックポイント - 基盤とレンダラの確認": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671709472
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795678156763
+      },
+      {
+        "executionId": "90064e43-3aaf-4ab4-a1c9-f4018ad3523b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795682237355
+      }
+    ],
+    "5.1 DocxParser を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671709587
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672232434
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674226283
+      }
+    ],
+    "6.1 RegionDetector を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671709703
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672232958
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674226647
+      }
+    ],
+    "6.2 GridSheetAnalyzer を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671709810
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672233807
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674227186
+      }
+    ],
+    "6.3 XlsxParser を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671709927
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675214255
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675763208
+      }
+    ],
+    "7.1 PDFレイアウト補助関数を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671710042
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672234263
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674227696
+      }
+    ],
+    "7.2 PdfParser を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671710171
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675214466
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675763967
+      }
+    ],
+    "8. チェックポイント - 各パーサの確認": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671710291
+      },
+      {
+        "executionId": "90064e43-3aaf-4ab4-a1c9-f4018ad3523b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795682241985
+      },
+      {
+        "executionId": "90064e43-3aaf-4ab4-a1c9-f4018ad3523b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795682346147
+      }
+    ],
+    "9.1 OcrEngine とモデルキャッシュを実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671710405
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674237284
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675209520
+      }
+    ],
+    "9.2 PDFへOCRを統合する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671710538
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795676873062
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795677516340
+      }
+    ],
+    "10.1 FigureExtractor を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671710652
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675215268
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675765052
+      }
+    ],
+    "10.2 FigureContextExtractor を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671710773
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675216124
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675765814
+      }
+    ],
+    "10.3 図パイプラインを実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671710904
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795676873751
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795677516778
+      }
+    ],
+    "11.1 VisionDescriber を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671711033
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675216818
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675766479
+      }
+    ],
+    "12.1 IndependentTextExtractor を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671711152
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674237442
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675209817
+      }
+    ],
+    "12.2 FidelityChecker を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671711274
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675769963
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795676867247
+      }
+    ],
+    "13.1 Chunker を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671711434
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675770553
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795676868036
+      }
+    ],
+    "14.1 ConversionReportBuilder を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671711564
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674237851
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675210001
+      }
+    ],
+    "14.5 FileWalker を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671711688
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674238165
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675210151
+      }
+    ],
+    "14.7 OutputWriter を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671711804
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675771297
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795676868949
+      }
+    ],
+    "14.11 ConversionOrchestrator を実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671711959
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795677519962
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795677933254
+      }
+    ],
+    "15.1 convert コマンドと CLI エントリポイントを実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671712087
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795677936569
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795678151811
+      }
+    ],
+    "15.2 doctor サブコマンドを実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671712221
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675772351
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795676869648
+      }
+    ],
+    "15.3 setup-ocr サブコマンドを実装する": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671712334
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675772984
+      },
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795676866235
+      }
+    ],
+    "16. 最終チェックポイント": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795671712471
+      },
+      {
+        "executionId": "90064e43-3aaf-4ab4-a1c9-f4018ad3523b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795682349143
+      },
+      {
+        "executionId": "90064e43-3aaf-4ab4-a1c9-f4018ad3523b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795682739185
+      }
+    ],
+    "1. プロジェクト基盤の構築": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672227272
+      }
+    ],
+    "2. 記法・エスケープとFront Matter": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795672228376
+      }
+    ],
+    "3. Markdownレンダラ": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674226126
+      }
+    ],
+    "5. Word(.docx)パーサ": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795674226423
+      }
+    ],
+    "6. Excel(.xlsx)パーサ": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675763387
+      }
+    ],
+    "7. PDFパーサ": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675764121
+      }
+    ],
+    "11. ローカル視覚モデル(任意機能)": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795675766631
+      }
+    ],
+    "12. 文字の忠実性検証": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795676867408
+      }
+    ],
+    "13. Chunker": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795676868209
+      }
+    ],
+    "9. ローカルOCR": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795677516505
+      }
+    ],
+    "10. 図の切り出し・キャプション・周辺テキスト": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795677516926
+      }
+    ],
+    "14. レポート、ファイル走査、出力、オーケストレータ": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795677933409
+      }
+    ],
+    "15. CLI(convert、doctor、setup-ocr)": [
+      {
+        "executionId": "ceed4ccf-4119-4a07-a035-44af1b2f326b",
+        "chatSessionId": "sess_848b9e01-574b-4a35-8468-500de696b258",
+        "timestamp": 1795678151975
+      }
+    ]
+  }
+}

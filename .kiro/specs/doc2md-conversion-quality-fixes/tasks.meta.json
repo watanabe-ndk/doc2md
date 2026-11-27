@@ -1,0 +1,250 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. バグ条件の探索テストを書く": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686551188
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686557795
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686697450
+      }
+    ],
+    "2. 保存のプロパティテストを書く(修正の実装前)": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686551324
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686558359
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686697967
+      }
+    ],
+    "3.1 docx の結合セル表を HTML 表にする(不具合1)": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686551547
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686701876
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686789498
+      }
+    ],
+    "3.2 採用したキャプション段落の重複を除く(不具合2)": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686551671
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686702034
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686790315
+      }
+    ],
+    "3.3 PDF のラスター画像を切り出し、図の失敗警告を1件にする(不具合3)": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686551789
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686795000
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686880506
+      }
+    ],
+    "3.4 PDF の段落行を連結する(不具合4)": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686551914
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686702652
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686791094
+      }
+    ],
+    "3.5 Fidelity の比較を正規化する(不具合5)": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686552023
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686703214
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686791900
+      }
+    ],
+    "3.6 方眼紙の結合範囲を項目の境界にする(不具合6)": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686552142
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686703891
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686792432
+      }
+    ],
+    "3.7 README.md を更新する": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686552258
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686883255
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795687075119
+      }
+    ],
+    "3.8 既存仕様 `document-to-markdown-converter` を更新する": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686552376
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686884052
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795687075824
+      }
+    ],
+    "3.9 バグ条件の探索テストが成功することを確認する": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686552494
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686884917
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795687076622
+      }
+    ],
+    "3.10 保存のテストが引き続き成功することを確認する": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686552609
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686885370
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795687077138
+      }
+    ],
+    "4. サンプルと全テストで最終確認する": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686552758
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795687079895
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795687191942
+      }
+    ],
+    "5. チェックポイント - すべてのテストが成功することを確認する": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795686552891
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795687192517
+      },
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795687228477
+      }
+    ],
+    "3. doc2md 変換品質の6件の不具合を修正する": [
+      {
+        "executionId": "ed2dd054-c7c1-40cd-b904-98ba5b1db796",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795687077258
+      }
+    ]
+  }
+}

@@ -1,0 +1,619 @@
+{
+  "pbtResults": {
+    "1. バグ条件の探索テストを書く": {
+      "status": "passed",
+      "failingExample": "xlsx 売上 sheet (AA / rightArrow / BB): output has only 3 \"Figure抽出失敗\" lines; no \"AA\", \"BB\", no shape comments, no \"図形の関係\" line; independent expected text is just \"見出し\". docx: independent extraction counts textbox text 4 times (expected 1); unanchored textbox gives 0 warnings.",
+      "lastRunTimestamp": 1795690711126
+    },
+    "2. 保存のプロパティテストを書く(修正の実装前)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795690742425
+    },
+    "6.9 追補2: Figure抽出失敗の行を Markdown に出さない(探索テスト)": {
+      "status": "passed",
+      "failingExample": "docx broken image + caption \"図1 四半期別売上推移\": Markdown contains \"> [Figure抽出失敗: document #1 / docx-001: 画像を読み込めません...]\" and the caption paragraph is restored; exclusions has no failed_figure_caption. pdf vector figure: \"> [Figure抽出失敗: page 1 #1 / p001-001: ...]\" plus caption line. xlsx 5 shapes: 5 failure lines in Markdown.",
+      "lastRunTimestamp": 1795745497999
+    }
+  },
+  "executionHistory": {
+    "1. バグ条件の探索テストを書く": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690579525
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690584290
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690753956
+      }
+    ],
+    "2. 保存のプロパティテストを書く(修正の実装前)": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690579657
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690584913
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690754444
+      }
+    ],
+    "3.1 モデルに新しいブロック型を追加する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690579794
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690757356
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690807764
+      }
+    ],
+    "3.2 xlsx パーサで描画の図形を読み取り、テキストとアンカー範囲を出力する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690579910
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690813654
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691001804
+      }
+    ],
+    "3.3 xlsx パーサでコネクタとブロック矢印の関係を解決して出力する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690580013
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691007063
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691100304
+      }
+    ],
+    "3.4 レンダラに `ShapeText` と `ShapeRelation` の出力を追加する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690580114
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690813888
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691002020
+      }
+    ],
+    "3.5 記法除去で関係行を Converter_Notation として扱う": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690580219
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690814094
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691002616
+      }
+    ],
+    "3.6 独立抽出に xlsx の図形テキストを加え、docx の二重計上を直す": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690580344
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690814877
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691003394
+      }
+    ],
+    "3.7 docx パーサでテキストボックスのテキストを出力する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690580480
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690815547
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691004041
+      }
+    ],
+    "3.8 README.md を更新する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690580644
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691103326
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691168241
+      }
+    ],
+    "3.9 既存仕様 `document-to-markdown-converter` を更新する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690580886
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691104405
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691169277
+      }
+    ],
+    "3.10 バグ条件の探索テストが成功することを確認する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690580992
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691105166
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691170094
+      }
+    ],
+    "3.11 保存のテストが引き続き成功することを確認する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690581107
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691105744
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691170539
+      }
+    ],
+    "4. サンプルと全テストで最終確認する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690581221
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691173461
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691305712
+      }
+    ],
+    "5. チェックポイント - すべてのテストが成功することを確認する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795690581323
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691306313
+      },
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691309851
+      }
+    ],
+    "3. 図形テキストとコネクタ・矢印の関係の抽出を実装する": [
+      {
+        "executionId": "8d9f195c-2145-40aa-8ce2-861a22e23b89",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795691170641
+      }
+    ],
+    "6.1 追補のバグ条件の探索テストを書く(`tests3.xlsx` 相当の配置)": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741969642
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741982265
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795744943404
+      }
+    ],
+    "6.2 追補の保存のテストを書く(実装の前)": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741969830
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741983093
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795744944259
+      }
+    ],
+    "6.3 `xlsx_parser.py` で回転・反転を読み取り、関係を厳格に解決する": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741969985
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795744948296
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745121275
+      }
+    ],
+    "6.4 レンダラの後方互換と記法除去を確認する": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741970163
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745125588
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745219096
+      }
+    ],
+    "6.5 `README.md` と既存仕様を更新する": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741970308
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745126553
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745220598
+      }
+    ],
+    "6.6 追補の探索テストと保存のテストが成功することを確認する": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741970446
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745127363
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745220943
+      }
+    ],
+    "6.7 全テストを再実行する": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741970586
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745228183
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745516086
+      }
+    ],
+    "6.8 サンプルで確認する": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741971337
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745228332
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745516277
+      }
+    ],
+    "6.9 追補2: Figure抽出失敗の行を Markdown に出さない(探索テスト)": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741972058
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745228526
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745516451
+      }
+    ],
+    "6.10 追補2: `extractor.py` で失敗した図の `Placeholder` とキャプションの復元をやめ、キャプションを記録する": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741972726
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745520911
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745876326
+      }
+    ],
+    "6.11 追補2: Fidelity の期待テキストから失敗した図のキャプションを1か所だけ差し引く": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741973109
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745880775
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745978452
+      }
+    ],
+    "6.12 追補2: 失敗行とキャプション復元を前提とした既存テストを更新する": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741973282
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745984709
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795746481847
+      }
+    ],
+    "6.13 追補2: README と既存仕様を更新する": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741973456
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795745984936
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795746482603
+      }
+    ],
+    "6.14 追補2: 探索テストと保存のテストが成功することを確認し、サンプルで確かめる": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741973617
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795746486917
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795746879958
+      }
+    ],
+    "6.15 チェックポイント - すべてのテストが成功することを確認する": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795741973782
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795746884175
+      },
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795746917923
+      }
+    ],
+    "6. 追補: 曖昧な関係の抑止(`tests3.xlsx` の誤出力の修正)": [
+      {
+        "executionId": "aa8112d6-584f-4b49-9120-d0febe078aeb",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795746918043
+      }
+    ],
+    "7.1 追補3のバグ条件の探索テストを書く(実装の前)": [
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795748948410
+      },
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795748953355
+      },
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795748998689
+      }
+    ],
+    "7.2 `extractor.py` の `_open` を変更する": [
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795748948654
+      },
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795749003009
+      },
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795749088763
+      }
+    ],
+    "7.3 テストを更新する(マスクの回避策を削除)": [
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795748949125
+      },
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795749093541
+      },
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795749304028
+      }
+    ],
+    "7.4 チェックポイント - 全テストの実行": [
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795748949276
+      },
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795749304811
+      },
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795754271699
+      }
+    ],
+    "7. 追補3: Figure抽出失敗の警告を毎回同じ文言にする": [
+      {
+        "executionId": "f5a3ea98-7353-49ad-8818-35cd8466ec90",
+        "chatSessionId": "sess_b241b013-b989-421b-87ea-c7ddae2c5f6c",
+        "timestamp": 1795754272152
+      }
+    ]
+  }
+}
