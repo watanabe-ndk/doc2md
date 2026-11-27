@@ -1,0 +1,225 @@
+{
+  "pbtResults": {
+    "2. 保存のプロパティテストを書く(修正の実装前)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795772897541
+    }
+  },
+  "executionHistory": {
+    "1. バグ条件の探索テストを書く": [
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772252747
+      },
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772260389
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772621764
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772627457
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772911952
+      }
+    ],
+    "2. 保存のプロパティテストを書く(修正の実装前)": [
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772252895
+      },
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772260977
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772621916
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772628115
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772912115
+      }
+    ],
+    "3.1 共有ヘルパーを追加する": [
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772253030
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772622026
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772917618
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772990361
+      }
+    ],
+    "3.2 PDF の修正を実装する": [
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772253150
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772622141
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772994696
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795773159353
+      }
+    ],
+    "3.3 Word の修正を実装する(タスク1で再現を確認したケースのみ)": [
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772253269
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772622324
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772995695
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795773160369
+      }
+    ],
+    "3.4 Excel の修正を実装する(タスク1で再現を確認したケースのみ)": [
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772253377
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772622413
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772996496
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795773160884
+      }
+    ],
+    "3.5 バグ条件の探索テストが成功することを確認する": [
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772253512
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772622525
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795773165971
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795773225684
+      }
+    ],
+    "3.6 保存のテストが引き続き成功することを確認する": [
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772253616
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772622623
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795773166792
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795773226293
+      }
+    ],
+    "4. チェックポイント - すべてのテストが成功することを確認する": [
+      {
+        "executionId": "d0d56104-7eea-4b56-a464-833622d22c3e",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772253729
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795772622720
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795773230243
+      },
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795774984140
+      }
+    ],
+    "3. 箇条書きマーカーと本文の分離の修正(PDF、および再現を確認した Word / Excel)": [
+      {
+        "executionId": "92f68f3c-4ee1-4d90-9f09-d57ce79a84f4",
+        "chatSessionId": "sess_e0551f09-6060-495c-942a-fbe405ab39ca",
+        "timestamp": 1795773226404
+      }
+    ]
+  }
+}

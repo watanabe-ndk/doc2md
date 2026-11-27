@@ -25,6 +25,7 @@ from doc2md.model import (
     FigurePosition,
     Heading,
     ImageRef,
+    ListItem,
     PageBreakMarker,
     Paragraph,
     Placeholder,
@@ -42,6 +43,7 @@ from doc2md.parsers.pdf_layout import (
     join_line_texts,
     join_paragraph_lines,
     normalize_table_rows,
+    pair_bullet_markers,
     quantize_heading_levels,
     sort_with_columns,
 )
@@ -394,6 +396,7 @@ class PdfParser:
             items.append(item)
             payload[id(item)] = data
 
+        text_lines: list[dict] = []
         for n, ln in enumerate(lines):
             if n in excluded:
                 continue
@@ -401,7 +404,37 @@ class PdfParser:
             cx = (ln["x0"] + ln["x1"]) / 2
             if any(b[0] <= cx <= b[2] and b[1] <= cy <= b[3] for b in table_boxes):
                 continue
-            add(TextItem(ln["text"], ln["x0"], ln["x1"], ln["top"], ln["bottom"], ln["size"]), ("line", ln))
+            text_lines.append(ln)
+
+        line_items = [
+            TextItem(ln["text"], ln["x0"], ln["x1"], ln["top"], ln["bottom"], ln["size"])
+            for ln in text_lines
+        ]
+        pairs, unpaired = pair_bullet_markers(line_items)
+        paired_markers = {m for m, _ in pairs}
+        paired_bodies = {b: m for m, b in pairs}
+        unpaired_set = set(unpaired)
+        for n, ln in enumerate(text_lines):
+            if n in paired_markers:
+                continue
+            if n in paired_bodies:
+                mk = text_lines[paired_bodies[n]]
+                merged = TextItem(
+                    ln["text"],
+                    min(mk["x0"], ln["x0"]),
+                    ln["x1"],
+                    min(mk["top"], ln["top"]),
+                    max(mk["bottom"], ln["bottom"]),
+                    ln["size"],
+                )
+                add(merged, ("bullet", ln))
+            elif n in unpaired_set:
+                add(line_items[n], ("marker", ln))
+                warnings.append(
+                    Warning(f"箇条書きの記号に対応する本文が見つかりません: 「{ln['text'].strip()}」", label)
+                )
+            else:
+                add(line_items[n], ("line", ln))
 
         for tbl, box in zip(tables, table_boxes):
             rows = tbl.extract()
@@ -457,11 +490,16 @@ class PdfParser:
             elif kind == "figure":
                 flush_body()
                 blocks.append(data)
+            elif kind == "bullet":
+                flush_body()
+                blocks.append(ListItem(level=0, ordered=False, runs=[TextRun(text=data["text"])]))
             else:
                 text = data["text"]
-                level = self._bookmark_level(text, pending)
-                if level is None and not marks:
-                    level = heading_level_for(data["size"], levels)
+                level = None
+                if kind != "marker":
+                    level = self._bookmark_level(text, pending)
+                    if level is None and not marks:
+                        level = heading_level_for(data["size"], levels)
                 if level is not None:
                     flush_body()
                     blocks.append(Heading(level=min(level, MAX_HEADING_LEVEL), text=text))

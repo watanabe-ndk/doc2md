@@ -37,6 +37,7 @@ from doc2md.model import (
     TextRun,
     Warning,
 )
+from doc2md.parsers.bullet_markers import is_marker_only
 from doc2md.parsers.grid_sheet import GridMode, analyze_grid_sheet
 from doc2md.parsers.region_detector import Region, detect_regions
 from doc2md.parsers.xlsx_format import UnsupportedFormatError, format_general, format_value
@@ -192,7 +193,9 @@ class XlsxParser:
                     for pair in analysis.pairs:
                         blocks.append(Paragraph(runs=[TextRun(pair.text)]))
             else:
-                blocks.extend(self._tables(ws, title, display, max_r, max_c, exclusions))
+                blocks.extend(
+                    self._tables(ws, title, display, max_r, max_c, exclusions, warnings)
+                )
 
         blocks.extend(self._figures(ws, index, drawing.figures, warnings, figures))
         blocks.extend(self._shape_blocks(drawing, title, warnings))
@@ -251,7 +254,9 @@ class XlsxParser:
         max_r: int,
         max_c: int,
         exclusions: list[ExclusionRecord],
+        warnings: list[Warning],
     ) -> list[Block]:
+        display, bullets = _extract_bullet_rows(ws.title, display, warnings)
         grid: list[list[str | None]] = [
             [display.get((r, c)) for c in range(1, max_c + 1)] for r in range(1, max_r + 1)
         ]
@@ -267,7 +272,14 @@ class XlsxParser:
                 for c in range(rng.min_col, rng.max_col + 1):
                     if (r, c) != origin:
                         covered[(r, c)] = origin
-        return [_region_table(reg, origins, covered) for reg in detected.regions]
+        placed: list[tuple[int, Block]] = [
+            (reg.top, _region_table(reg, origins, covered)) for reg in detected.regions
+        ]
+        if not bullets:
+            return [b for _, b in placed]
+        placed.extend((row - 1, item) for row, item in bullets)
+        placed.sort(key=lambda p: p[0])  # stable: keeps original order on ties
+        return [b for _, b in placed]
 
     # ---- figures -------------------------------------------------------------
     def _figures(
@@ -392,6 +404,51 @@ class _DisplaySheet:
             yield tuple(
                 _ShimCell(r, c, self._display.get((r, c))) for c in range(1, self._max_c + 1)
             )
+
+
+_TABLE_BULLET_MARKERS = frozenset("•・●○■◆▪◦‣")
+
+
+def _extract_bullet_rows(
+    title: str,
+    display: dict[tuple[int, int], str],
+    warnings: list[Warning],
+) -> tuple[dict[tuple[int, int], str], list[tuple[int, ListItem]]]:
+    """Pull rows made only of a bullet marker (+ one text cell) out of the table path.
+
+    Row = [marker, text] becomes a ``- text`` ListItem; a row holding only a marker
+    is kept as is and reported once. Dash-like markers are left alone because they
+    are common table values. Other rows are returned untouched.
+    """
+    from openpyxl.utils import get_column_letter
+
+    by_row: dict[int, list[int]] = {}
+    for r, c in display:
+        by_row.setdefault(r, []).append(c)
+    remaining = dict(display)
+    items: list[tuple[int, ListItem]] = []
+    for r in sorted(by_row):
+        cols = sorted(by_row[r])
+        first = display[(r, cols[0])]
+        if first.strip() not in _TABLE_BULLET_MARKERS or not is_marker_only(first):
+            continue
+        if len(cols) == 2:
+            body = display[(r, cols[1])]
+            items.append((r, ListItem(level=0, ordered=False, runs=[TextRun(body)])))
+            del remaining[(r, cols[0])]
+            del remaining[(r, cols[1])]
+        elif len(cols) == 1:
+            coord = f"{get_column_letter(cols[0])}{r}"
+            warnings.append(
+                Warning(
+                    message=(
+                        f"シート「{title}」のセル{coord}: 箇条書き記号に対応する本文がないため"
+                        "そのまま出力しました。"
+                    ),
+                    location=f"{title}!{coord}",
+                )
+            )
+    return remaining, items
 
 
 def _region_table(

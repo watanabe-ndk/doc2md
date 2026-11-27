@@ -12,6 +12,7 @@ from pathlib import Path
 
 from doc2md import __version__
 from doc2md.errors import DocumentParseError
+from doc2md.parsers.bullet_markers import is_marker_only, split_leading_marker
 from doc2md.model import (
     Block,
     Cell,
@@ -83,6 +84,7 @@ class DocxParser:
 
         blocks: list[Block] = []
         self._walk_body(document.element.body, ctx, blocks)
+        ctx.abandon_marker()
         ctx.warn_unplaced_textboxes(document.element.body)
         blocks.extend(ctx.footnote_blocks())
 
@@ -116,6 +118,7 @@ class DocxParser:
             if tag == _w("p"):
                 self._paragraph(child, ctx, out)
             elif tag == _w("tbl"):
+                ctx.abandon_marker()
                 self._table(child, ctx, out)
             elif tag == _w("sdt"):
                 content = child.find(_w("sdtContent"))
@@ -128,7 +131,26 @@ class DocxParser:
         shapes = [i for i in items if isinstance(i, ShapeText)]
         items = [i for i in items if not isinstance(i, ShapeText)]
         start = len(out)
+        pending = ctx.pending_marker
+        ctx.pending_marker = None
         self._paragraph_blocks(p, items, ctx, out)
+        if pending is not None:
+            head = out[start] if len(out) > start else None
+            if isinstance(head, Paragraph) and not is_marker_only(_runs_text(head.runs)):
+                out[start] = ListItem(level=0, ordered=False, runs=head.runs)
+                for k, b in enumerate(out):
+                    if b is pending:
+                        del out[k]
+                        start -= 1
+                        break
+            else:
+                ctx.warn_marker(pending)
+        if (
+            len(out) - start == 1
+            and isinstance(out[start], Paragraph)
+            and is_marker_only(_runs_text(out[start].runs))
+        ):
+            ctx.pending_marker = out[start]
         # Text boxes follow their anchor paragraph's text directly (before any
         # trailing figure placeholder emitted by the same paragraph).
         pos = len(out)
@@ -163,6 +185,12 @@ class DocxParser:
             return
 
         # plain paragraph (captions included); split at images to keep order
+        if all(isinstance(i, TextRun) for i in items):
+            merged_runs = _merge_runs(list(items))
+            if split_leading_marker(_runs_text(merged_runs)) is not None:
+                out.append(ListItem(level=0, ordered=False, runs=_strip_marker(merged_runs)))
+                return
+
         pending: list[TextRun] = []
         for item in items:
             if isinstance(item, ImageRef):
@@ -274,6 +302,64 @@ class DocxParser:
 
 
 # ----------------------------------------------------------------------
+def _runs_text(runs: list[TextRun]) -> str:
+    return "".join(r.text for r in runs)
+
+
+def _strip_marker(runs: list[TextRun]) -> list[TextRun]:
+    """Remove the leading marker and separators, keeping run formatting."""
+    out: list[TextRun] = []
+    state = 0  # 0: before marker, 1: skipping separators, 2: done
+    for r in runs:
+        text = r.text
+        if state == 0:
+            text = text.lstrip()
+            if text == "":
+                continue
+            text = text[1:]
+            state = 1
+        if state == 1:
+            text = text.lstrip(" \t")
+            if text == "":
+                continue
+            state = 2
+        out.append(TextRun(text, r.bold, r.italic, r.link_url))
+    return out
+
+
+def _merge_marker_texts(paras: list[str]) -> tuple[list[str], int]:
+    """Turn typed bullet markers in text box paragraphs into "- " items.
+
+    Returns the new paragraphs and the number of markers without body text.
+    """
+    result: list[str] = []
+    pending_text: str | None = None
+    unpaired = 0
+    for text in paras:
+        if is_marker_only(text):
+            if pending_text is not None:
+                result.append(pending_text)
+                unpaired += 1
+            pending_text = text
+            continue
+        sm = split_leading_marker(text)
+        if sm is not None:
+            if pending_text is not None:
+                result.append(pending_text)
+                unpaired += 1
+                pending_text = None
+            result.append(f"- {sm[1]}")
+        elif pending_text is not None:
+            result.append(f"- {text}")
+            pending_text = None
+        else:
+            result.append(text)
+    if pending_text is not None:
+        result.append(pending_text)
+        unpaired += 1
+    return result, unpaired
+
+
 def _merge_runs(runs: list[TextRun]) -> list[TextRun]:
     merged: list[TextRun] = []
     for r in runs:
@@ -316,6 +402,24 @@ class _Context:
         self._referenced_footnotes: list[str] = []
         # Elements are kept (not just id()) so lxml proxies stay alive and identity is stable.
         self._emitted_textboxes: set = set()
+        self.pending_marker: Paragraph | None = None
+
+    # ---- typed bullet markers ---------------------------------------------
+    def warn_marker(self, block: Paragraph) -> None:
+        self.warnings.append(
+            Warning(
+                message=(
+                    "箇条書きの記号に対応する本文が見つかりません: "
+                    f"「{_runs_text(block.runs).strip()}」"
+                ),
+                location=_SECTION_LABEL,
+            )
+        )
+
+    def abandon_marker(self) -> None:
+        if self.pending_marker is not None:
+            self.warn_marker(self.pending_marker)
+            self.pending_marker = None
 
     # ---- styles / numbering ---------------------------------------------
     def style_name(self, p) -> str | None:
@@ -540,6 +644,14 @@ class _Context:
         for tbx in _outer_textboxes(node):
             self._emitted_textboxes.add(tbx)
             paras = _textbox_paragraphs(tbx)
+            paras, unpaired = _merge_marker_texts(paras)
+            for _ in range(unpaired):
+                self.warnings.append(
+                    Warning(
+                        message="箇条書きの記号に対応する本文が見つかりません(テキストボックス)",
+                        location=_SECTION_LABEL,
+                    )
+                )
             if paras:
                 items.append(ShapeText(name=name, paragraphs=paras))
 

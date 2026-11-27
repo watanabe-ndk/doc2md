@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from typing import Sequence
 
 from doc2md.model import Cell, ExclusionRecord
+from doc2md.parsers.bullet_markers import is_marker_only as _bullet_is_marker_only
 
 MAX_HEADING_LEVELS = 6
 HEADER_FOOTER_MIN_PAGES = 3
@@ -368,6 +369,52 @@ def join_line_texts(texts: Sequence[str]) -> str:
                 out += " "
         out += text
     return out
+
+
+# ---------------------------------------------------------------- 箇条書きマーカー
+
+def is_marker_only(text: str) -> bool:
+    """空白を除くと箇条書き記号1文字だけの行なら真。文字列は変更しない。"""
+    return _bullet_is_marker_only(text)
+
+
+def pair_bullet_markers(
+    items: Sequence[TextItem],
+) -> tuple[list[tuple[int, int]], list[int]]:
+    """マーカー行と、縦位置がほぼ等しく右側にある本文行を一対一で対応づける。
+
+    戻り値は (マーカー添字, 本文添字) の組と、対応づけられなかったマーカー添字。
+    候補は水平距離が最小のものから採用する。
+    """
+    markers = [n for n, i in enumerate(items) if is_marker_only(i.text)]
+    bodies = [
+        n for n, i in enumerate(items) if i.text.strip() and not is_marker_only(i.text)
+    ]
+    candidates: list[tuple[float, float, int, int]] = []
+    for m in markers:
+        mi = items[m]
+        mc = (mi.top + mi.bottom) / 2
+        for b in bodies:
+            bi = items[b]
+            if bi.x0 < mi.x1 - 1:
+                continue
+            bc = (bi.top + bi.bottom) / 2
+            # 縦方向の範囲が重なる行を同じ行とみなす(ベースラインのずれを許容)
+            overlap = min(mi.bottom, bi.bottom) - max(mi.top, bi.top)
+            if overlap > 0:
+                candidates.append((bi.x0 - mi.x1, abs(mc - bc), m, b))
+    candidates.sort()
+    used_m: set[int] = set()
+    used_b: set[int] = set()
+    pairs: list[tuple[int, int]] = []
+    for _, _, m, b in candidates:
+        if m in used_m or b in used_b:
+            continue
+        used_m.add(m)
+        used_b.add(b)
+        pairs.append((m, b))
+    pairs.sort()
+    return pairs, [m for m in markers if m not in used_m]
 
 
 # ---------------------------------------------------------------- 図形内テキスト

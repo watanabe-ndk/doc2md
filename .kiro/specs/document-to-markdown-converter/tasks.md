@@ -265,6 +265,7 @@ Excel(.xlsx)、Word(.docx)、PDF(.pdf)をMarkdownへ変換する、ローカル�
     - 表を Markdown 表(ヘッダー行と区切り行付き)にする。
     - ページ区切り `<!-- page: N -->` を1始まりで各ページ先頭に出力し、総ページ数をメタデータへ設定する。
     - 関連: PDF のラスター画像の切り出しと段落行の連結は、`.kiro/specs/doc2md-conversion-quality-fixes/tasks.md` の 3.3、3.4 を参照(要件6.1、8.5)。
+    - 関連: 記号だけの行(「•」など)は見出しにせず、縦位置が重なる右側の本文行と対応づけて `ListItem` にする(`pdf_layout.pair_bullet_markers`)。対応する本文がない記号は段落として残し、ページ位置つきの警告を1件出す。画像・図形で描かれた記号は対象外(`.kiro/specs/pdf-bullet-alignment-fix/` を参照)。
     - ヘッダー・フッター除外は `exclude_headers_footers` が有効なときのみ行い、除外した文字列、ページ番号、位置を記録する。
     - パスワード保護は pypdf で復号を試み、失敗時は `DocumentParseError(reason="password_protected")` とする。
     - Scanned_Page は OCR 統合(9.2)へ渡せるフックを用意する。全ページにテキストレイヤが無い場合は全ページを Scanned_Page とする。
