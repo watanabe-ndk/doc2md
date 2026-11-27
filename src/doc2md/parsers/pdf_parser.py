@@ -53,6 +53,11 @@ MIN_FIGURE_SIZE = 20.0  # pt; smaller vector clusters are not figures
 MIN_FIGURE_OBJECTS = 2  # a lone rectangle/line is not a figure
 PAGE_COVER_RATIO = 0.9  # clusters covering most of the page are page borders
 OCR_RENDER_DPI = 200
+# Raster image selection (background / underlay images are not figures).
+BACKGROUND_PAGE_COVERAGE = 0.90  # on-page share of the page area => background candidate
+MIN_ON_PAGE_RATIO = 0.50  # share of the image lying on the page; below => background
+CONTAINMENT_RATIO = 0.90  # X covers this share of Y => X may be Y's underlay
+MIN_INNER_AREA_RATIO = 0.50  # Y must be at least this share of X's area
 
 BBox = tuple[float, float, float, float]  # (x0, top, x1, bottom)
 
@@ -156,6 +161,65 @@ def vector_figure_boxes(
             continue
         result.append(box)
     return sorted(result, key=lambda b: (b[1], b[0]))
+
+
+def _area(b: BBox) -> float:
+    return max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+
+
+def _intersection(a: BBox, b: BBox) -> BBox:
+    return (max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3]))
+
+
+def select_raster_figures(
+    boxes: Sequence[BBox],
+    page_size: tuple[float, float],
+    vector_boxes: Sequence[BBox],
+) -> list[tuple[int, str]]:
+    """Raster images to leave out of the figures, as (index, rule name).
+
+    ``boxes`` are in drawing order (first = bottom). Rules, in order:
+    ``background_on_page``, ``background_coverage`` (only when the page has other
+    raster images or vector figures) and ``underlay`` (judged among the images
+    not already excluded as background). Zero-area images are never excluded.
+    Only geometry is used; the amount of text is not considered.
+    """
+    width, height = page_size
+    page_box: BBox = (0.0, 0.0, float(width), float(height))
+    page_area = _area(page_box)
+    areas = [_area(b) for b in boxes]
+    on_page = [_area(_intersection(b, page_box)) for b in boxes]
+    excluded: dict[int, str] = {}
+
+    for i, area in enumerate(areas):
+        if area > 0 and on_page[i] / area < MIN_ON_PAGE_RATIO:
+            excluded[i] = "background_on_page"
+
+    if page_area > 0:
+        coverage = [op / page_area for op in on_page]
+        for i, area in enumerate(areas):
+            if i in excluded or area <= 0 or coverage[i] < BACKGROUND_PAGE_COVERAGE:
+                continue
+            others = any(
+                j != i and areas[j] > 0 and coverage[j] < BACKGROUND_PAGE_COVERAGE
+                for j in range(len(boxes))
+            )
+            if others or len(vector_boxes) > 0:
+                excluded[i] = "background_coverage"
+
+    kept = [i for i in range(len(boxes)) if i not in excluded and areas[i] > 0]
+    for x in kept:
+        for y in kept:
+            if y <= x:  # y must be drawn after (above) x
+                continue
+            inter = _area(_intersection(boxes[x], boxes[y]))
+            if (
+                inter / areas[y] >= CONTAINMENT_RATIO
+                and areas[y] / areas[x] >= MIN_INNER_AREA_RATIO
+            ):
+                excluded[x] = "underlay"
+                break
+    return sorted(excluded.items())
 
 
 def flatten_outline(
@@ -451,8 +515,25 @@ class PdfParser:
         vector_boxes = vector_figure_boxes(
             drawings, table_boxes + image_boxes, (float(page.width), float(page.height))
         )
-        figure_boxes = [(b, "image") for b in image_boxes] + [(b, "vector") for b in vector_boxes]
-        for order, (box, kind) in enumerate(sorted(figure_boxes, key=lambda t: (t[0][1], t[0][0])), 1):
+        skipped = dict(
+            select_raster_figures(image_boxes, (float(page.width), float(page.height)), vector_boxes)
+        )
+        figure_boxes = [(b, "image", skipped.get(i)) for i, b in enumerate(image_boxes)] + [
+            (b, "vector", None) for b in vector_boxes
+        ]
+        for order, (box, kind, rule) in enumerate(
+            sorted(figure_boxes, key=lambda t: (t[0][1], t[0][0])), 1
+        ):
+            if rule is not None:
+                warnings.append(
+                    Warning(
+                        f"背景または下敷きの画像を図から除外しました "
+                        f"(p{number:03d}-{order:03d}, 規則: {rule}, "
+                        f"範囲: x {box[0]:.1f}..{box[2]:.1f}, y {box[1]:.1f}..{box[3]:.1f})",
+                        label,
+                    )
+                )
+                continue
             ref = ImageRef(
                 figure_id=f"p{number:03d}-{order:03d}",
                 alt_text="",

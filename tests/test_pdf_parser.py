@@ -194,12 +194,12 @@ def test_raster_image_beyond_page_is_clipped(tmp_path):
     from PIL import Image
 
     path = tmp_path / "wide.pdf"
-    path.write_bytes(_pdf_with_image(500, 700, 300, 300))  # spills over right and top edges
+    path.write_bytes(_pdf_with_image(445, 600, 200, 200))  # spills 50pt over the right edge (25% off-page)
     fig = PdfParser().parse(path).figures[0]
     assert fig.image_bytes
     img = Image.open(io.BytesIO(fig.image_bytes))
-    # visible part is about 95 x 142 pt at 200 dpi
-    assert img.width <= 95 * 200 / 72 + 4 and img.height <= 142 * 200 / 72 + 4
+    # visible part is 150 x 200 pt at 200 dpi
+    assert img.width <= 150 * 200 / 72 + 4 and img.height <= 200 * 200 / 72 + 4
 
 
 def test_raster_render_failure_leaves_none_without_raising(monkeypatch, tmp_path):
